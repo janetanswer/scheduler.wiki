@@ -2,7 +2,7 @@
 该文档围绕Spring本身提供的定时任务(Scheduling Tasks)进行说明。
 [官方文档：Scheduling Tasks](https://spring.io/guides/gs/scheduling-tasks/)
 
-# 开发说明  
+# 单线程定时任务开发说明 
 ## @Scheduled
 The Scheduled annotation defines when a particular method runs.  
 
@@ -48,11 +48,11 @@ Year : 可出现", - * /"四个字符，有效范围为1970-2099年
 
 *******
 用@Scheduled和@EnableScheduling可以以最简单方式实现一个定时任务，也可以满足一般的业务需求。  
-这样配置出来得任务是单线程的。不论有多少个@Scheduled标记的任务，都是一个线程串行执行的，必须一个任务结束后才会启动下一个任务。
+这样配置出来的任务是单线程执行的。不论有多少个@Scheduled标记的任务，都是一个线程串行执行的，必须一个任务结束后才会启动下一个任务。
 如果我们希望使用线程池，让任务之间不再互相影响，看下面的章节。
 *********
 
-## 多个任务的并发
+# 多线程并发定时任务的开发说明
 我们从EnableScheduling开始说起。
 [官方文档：EnableScheduling](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/annotation/EnableScheduling.html)  
 
@@ -71,7 +71,7 @@ By default, will be searching for an associated scheduler definition: either a u
 如果需要扩展对定时任务的控制，这个@Configuration的类就要去实现`SchedulingConfigurer`接口。这个允许去访问ScheduledTaskRegistrar，注入不同的taskScheduler。  
 When more control is desired, a @Configuration class may implement `SchedulingConfigurer`. This allows access to the underlying ScheduledTaskRegistrar instance.   
 
-以下这个例子就是向ScheduledTaskRegistrar注入了一个线程池。达到的效果就是如果有两个任务（两个@Schedule标记的任务），则不用再共用一个线程，不同的任务可以分到不同的线程处理。`但是需要注意的是：同一个任务还是得等上一次结束后才会启动下一次`  
+以下这个例子就是向ScheduledTaskRegistrar注入了一个线程池。达到的效果就是如果有两个任务（两个@Schedule标记的任务），则不用再共用一个线程，不同的任务可以分到不同的线程处理。
 For example, the following example demonstrates how to customize the Executor used to execute scheduled tasks:    
 
 
@@ -88,3 +88,9 @@ For example, the following example demonstrates how to customize the Executor us
              return Executors.newScheduledThreadPool(100);
          }
      }
+
+******
+以上也是比较简单的。但是需要注意的是：即使配置了：@Scheduled(fixedRate = 1000)，但同一个任务还是得等上一次结束后才会启动下一次。
+我们需要的是Concurrent  
+
+*******
