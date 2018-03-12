@@ -4,7 +4,7 @@
 
 # 2. 开发说明--单线程定时任务 
 SpringBoot提供了一个非常简单的配置定时任务的方法：[Scheduling Tasks](https://spring.io/guides/gs/scheduling-tasks/)  
-只用引入spring-boot-starter-quartz依赖，再加两个注解@Scheduled、@EnableScheduling即可。
+只需要引入spring-boot-starter-quartz依赖，再加两个注解@Scheduled、[@EnableScheduling](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/annotation/EnableScheduling.html)即可。
 
 ## @Scheduled
 The Scheduled annotation defines when a particular method runs.  
@@ -50,9 +50,8 @@ Year : 可出现", - * /"四个字符，有效范围为1970-2099年
  Ensures that a background task executor is created. Without it, nothing gets scheduled.
 
 *******
-用@Scheduled和@EnableScheduling可以以最简单方式实现一个定时任务，也可以满足一般的业务需求。  
-这样配置出来的任务是单线程执行的。不论有多少个@Scheduled标记的任务，都是一个线程串行执行的，必须一个任务结束后才会启动下一个任务。
-如果我们希望使用线程池，让任务之间不再互相影响，看下面的章节。
+用上面的方式可以非常简单方式实现一个定时任务，满足一般的业务需求。但这样配置出来的任务是单线程执行的。不论有多少个定时任务(一个@Scheduled标记表示一个定时任务)，都是一个线程串行执行的，必须一个任务结束后才会启动下一个任务。  
+如果我们希望多个任务的执行互相不影响，请看下面的章节。
 *********
 
 # 3. 开发说明--不同的定时任务的并发执行
