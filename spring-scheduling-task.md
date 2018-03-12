@@ -5,7 +5,9 @@
 # 2. 相关接口说明  
 spring通过接口TaskExecutor和TaskScheduler这两个接口的方式为异步定时任务提供了一种抽象。  
 [TaskExecutor](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/core/task/TaskExecutor.html)的目的就是为定时任务的执行提供线程池的支持。  
-[TaskScheduler](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/scheduling/TaskScheduler.html)提供定时任务的支持，需要传入一个Runnable的任务做为参数，并指定需要周期执行的时间或者触发器，这样Runnable任务就可以周期性执行了。
+[TaskScheduler](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/scheduling/TaskScheduler.html)提供定时任务的支持，需要传入一个Runnable的任务做为参数，并指定需要周期执行的时间或者触发器，这样Runnable任务就可以周期性执行了。  
+TaskExecutor和TaskScheduler的类继承关系:
+![TaskExecutor和TaskScheduler的类继承关系](http://img.blog.csdn.net/20160912210248450)
 
 
 
