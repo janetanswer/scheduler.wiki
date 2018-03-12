@@ -1,8 +1,8 @@
-# 基础概念说明
+# 1. 基础概念说明
 该文档围绕Spring本身提供的定时任务(Scheduling Tasks)进行说明。
 [官方文档：Scheduling Tasks](https://spring.io/guides/gs/scheduling-tasks/)
 
-# 单线程定时任务开发说明 
+# 2. 开发说明--单线程定时任务 
 ## @Scheduled
 The Scheduled annotation defines when a particular method runs.  
 
@@ -52,7 +52,7 @@ Year : 可出现", - * /"四个字符，有效范围为1970-2099年
 如果我们希望使用线程池，让任务之间不再互相影响，看下面的章节。
 *********
 
-# 多线程并发定时任务的开发说明
+# 3. 开发说明--不同的定时任务的并发执行
 我们从EnableScheduling开始说起。
 [官方文档：EnableScheduling](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/annotation/EnableScheduling.html)  
 
@@ -91,6 +91,8 @@ For example, the following example demonstrates how to customize the Executor us
 
 ******
 以上也是比较简单的。但是需要注意的是：即使配置了：@Scheduled(fixedRate = 1000)，但同一个任务还是得等上一次结束后才会启动下一次。
-我们需要的是Concurrent  
+我们需要的是Concurrent，请看下一章节。 
 
 *******
+
+# 4. 开发说明--同一个定时任务的并发执行
