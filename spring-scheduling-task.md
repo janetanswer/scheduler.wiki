@@ -45,3 +45,46 @@ Year : 可出现", - * /"四个字符，有效范围为1970-2099年
 
 ## @EnableScheduling：  
  Ensures that a background task executor is created. Without it, nothing gets scheduled.
+
+*******
+用@Scheduled和@EnableScheduling可以以最简单方式实现一个定时任务，也可以满足一般的业务需求。  
+这样配置出来得任务是单线程的。不论有多少个@Scheduled标记的任务，都是一个线程串行执行的，必须一个任务结束后才会启动下一个任务。
+如果我们希望使用线程池，让任务之间不再互相影响，看下面的章节。
+*********
+
+## 多个任务的并发
+我们从EnableScheduling开始说起。
+[官方文档：EnableScheduling](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/annotation/EnableScheduling.html)  
+
+      @Configuration
+      @EnableScheduling
+      public class AppConfig {
+           @Scheduled(fixedRate=1000)
+           public void work() {
+               // task execution logic
+           }
+       }
+
+默认情况下，会去在容器中找一个名字为taskScheduler的bean，或者是找一个ScheduledExecutorService 的bean。如果这两个都找不到，就会创建一个默认本地的单线程的scheduler，注册到ScheduledTaskRegistrar中。这个线程是用于执行定时任务的。  
+By default, will be searching for an associated scheduler definition: either a unique TaskScheduler bean in the context, or a TaskScheduler bean named "taskScheduler" otherwise; the same lookup will also be performed for a ScheduledExecutorService bean. If neither of the two is resolvable, a local single-threaded default scheduler will be created and used within the registrar.  
+
+如果需要扩展对定时任务的控制，这个@Configuration的类就要去实现`SchedulingConfigurer`接口。这个允许去访问ScheduledTaskRegistrar，注入不同的taskScheduler。  
+When more control is desired, a @Configuration class may implement `SchedulingConfigurer`. This allows access to the underlying ScheduledTaskRegistrar instance.   
+
+以下这个例子就是向ScheduledTaskRegistrar注入了一个线程池。达到的效果就是如果有两个任务（两个@Schedule标记的任务），则不用再共用一个线程，不同的任务可以分到不同的线程处理。`但是需要注意的是：同一个任务还是得等上一次结束后才会启动下一次`  
+For example, the following example demonstrates how to customize the Executor used to execute scheduled tasks:    
+
+
+     @Configuration
+     @EnableScheduling
+     public class AppConfig implements SchedulingConfigurer {
+         @Override
+         public void configureTasks(ScheduledTaskRegistrar taskRegistrar) {
+             taskRegistrar.setScheduler(taskExecutor());
+         }
+
+         @Bean(destroyMethod="shutdown")
+         public Executor taskExecutor() {
+             return Executors.newScheduledThreadPool(100);
+         }
+     }
