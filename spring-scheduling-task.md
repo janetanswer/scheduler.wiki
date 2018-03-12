@@ -2,8 +2,14 @@
 该文档围绕Spring本身提供的定时任务工具(spring task)进行说明。  
 这是Spring3.0之后提供了一个定时任务工具，可以看做一个轻量级的Quartz。
 
+# 2. 相关接口说明  
+spring通过接口TaskExecutor和TaskScheduler这两个接口的方式为异步定时任务提供了一种抽象。  
+[TaskExecutor](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/core/task/TaskExecutor.html)的目的就是为定时任务的执行提供线程池的支持。  
+[TaskScheduler](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/scheduling/TaskScheduler.html)提供定时任务的支持，需要传入一个Runnable的任务做为参数，并指定需要周期执行的时间或者触发器，这样Runnable任务就可以周期性执行了。
 
-# 2. 开发说明--单线程定时任务 
+
+
+# 3. 开发说明--单线程定时任务 
 SpringBoot提供了一个非常简单的配置定时任务的方法：[Scheduling Tasks](https://spring.io/guides/gs/scheduling-tasks/)  
 只需要引入spring-boot-starter-quartz依赖，再加两个注解[@Scheduled](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/annotation/Scheduled.html)、[@EnableScheduling](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/annotation/EnableScheduling.html)即可。
 
@@ -34,7 +40,7 @@ The Scheduled annotation defines when a particular method runs.
 如果我们希望多个任务的执行互相不影响，请看下面的章节。
 *********
 
-# 3. 开发说明--不同的定时任务的并发执行
+# 3. 开发说明--不同的定时任务的并发执行  
 我们从EnableScheduling开始说起。
 [官方文档：EnableScheduling](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/annotation/EnableScheduling.html)  
 
