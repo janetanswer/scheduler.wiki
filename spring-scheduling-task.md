@@ -1,6 +1,6 @@
 # 基础概念说明
 该文档围绕Spring本身提供的定时任务(Scheduling Tasks)进行说明。
-[官网文档](https://spring.io/guides/gs/scheduling-tasks/)
+[官方文档：Scheduling Tasks](https://spring.io/guides/gs/scheduling-tasks/)
 
 # 开发说明  
 ## @Scheduled
@@ -19,6 +19,7 @@ The Scheduled annotation defines when a particular method runs.
 * cron  
 > @Scheduled(cron=". . .")  
 
+更多配置参见[官方文档：The @Scheduled Annotation in Spring](http://www.baeldung.com/spring-scheduled-tasks)
 
 ## @EnableScheduling：  
  Ensures that a background task executor is created. Without it, nothing gets scheduled.
