@@ -3,10 +3,11 @@
 这是Spring3.0之后提供了一个定时任务工具，可以看做一个轻量级的Quartz。
 
 # 2. 相关接口说明  
+## TaskExecutor && TaskScheduler
 spring通过接口TaskExecutor和TaskScheduler这两个接口的方式为异步定时任务提供了一种抽象。  
-+ [TaskExecutor](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/core/task/TaskExecutor.html)   
+* [TaskExecutor](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/core/task/TaskExecutor.html)   
 这个接口目的就是为定时任务的执行提供线程池的支持。  
-+ [TaskScheduler](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/scheduling/TaskScheduler.html)  
+* [TaskScheduler](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/scheduling/TaskScheduler.html)  
 这个接口提供定时任务的支持，需要传入一个Runnable的任务做为参数，并指定需要周期执行的时间或者触发器，这样Runnable任务就可以周期性执行了。
 TaskScheduler抽象的好处是让需要执行定时任务的代码不需要指定特定的定时框架（比如Timer和Quartz）。
 All Known Implementing Classes:  
@@ -15,11 +16,13 @@ All Known Implementing Classes:
       ThreadPoolTaskScheduler:提供线程池管理的调度器，它实际上代理一个jdk中的SchedulingTaskExecutor，也实现了TaskExecutor接口，从而使的单一的实例可以尽可能快地异步执行。并且也实现了TaskExecutor接口，所以需要经常执行定时任务的场景可以使用这个实现（Spring推荐）。[配置例子](http://www.baeldung.com/spring-task-scheduler)  
       TimerManagerTaskScheduler:托管commonj.timers.TimerManager实例的调度器  
 
-
-
  
-TaskExecutor和TaskScheduler的类继承关系:
-![TaskExecutor和TaskScheduler的类继承关系](http://img.blog.csdn.net/20160912210248450)
+* TaskExecutor和TaskScheduler的类继承关系:
+![TaskExecutor和TaskScheduler的类继承关系](http://img.blog.csdn.net/20160912210248450)  
+
+
+## SchedulingConfigurer
+
 
 
 
