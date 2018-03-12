@@ -96,3 +96,5 @@ For example, the following example demonstrates how to customize the Executor us
 *******
 
 # 4. 开发说明--同一个定时任务的并发执行
+我们从[TaskScheduler](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/scheduling/TaskScheduler.html)开始说起。  
+
