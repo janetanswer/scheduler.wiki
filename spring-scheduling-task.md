@@ -12,7 +12,7 @@ TaskScheduler抽象的好处是让需要执行定时任务的代码不需要指�
 All Known Implementing Classes:  
       ConcurrentTaskScheduler  
       DefaultManagedTaskScheduler:基于JNDI的调度器  
-      ThreadPoolTaskScheduler:提供线程池管理的调度器，它实际上代理一个jdk中的SchedulingTaskExecutor，也实现了TaskExecutor接口，从而使的单一的实例可以尽可能快地异步执行。并且也实现了TaskExecutor接口，所以需要经常执行定时任务的场景可以使用这个实现（Spring推荐）。  
+      ThreadPoolTaskScheduler:提供线程池管理的调度器，它实际上代理一个jdk中的SchedulingTaskExecutor，也实现了TaskExecutor接口，从而使的单一的实例可以尽可能快地异步执行。并且也实现了TaskExecutor接口，所以需要经常执行定时任务的场景可以使用这个实现（Spring推荐）。[配置例子](http://www.baeldung.com/spring-task-scheduler)  
       TimerManagerTaskScheduler:托管commonj.timers.TimerManager实例的调度器  
 
 
