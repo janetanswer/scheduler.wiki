@@ -111,12 +111,8 @@ Example:  the following example demonstrates how to customize the Executor used 
 *******
 
 # 4. 开发说明--基于Spring TaskScheduler的定时任务
+[Example](https://www.logicbig.com/tutorials/spring-framework/spring-core/task-scheduling.html)
 
 
 
-
-
-
-# 4. 开发说明--同一个定时任务的并发执行
-我们从[TaskScheduler](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/scheduling/TaskScheduler.html)开始说起。  
 
