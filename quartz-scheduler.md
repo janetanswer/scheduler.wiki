@@ -1,30 +1,25 @@
-# Quartz
-[Quartz](http://www.quartz-scheduler.org/)   
-[Quartz配置](http://www.quartz-scheduler.org/documentation/quartz-2.2.x/configuration/)。 比较常用的是以下两类：
- - [Configure Main Scheduler Settings](http://www.quartz-scheduler.org/documentation/quartz-2.2.x/configuration/ConfigMain.html)  
- - [Quartz Configuration Reference](http://www.quartz-scheduler.org/documentation/quartz-2.2.x/configuration/ConfigThreadPool.html)
-# Quartz Configuration Reference
-The best way to configure Quartz is to edit a quartz.properties file, and place it in your application’s classpath.  
+# 基础概念说明
+该文档主要包括[Quartz](http://www.quartz-scheduler.org/)的介绍、以及SpringBoot和Quartz的集成使用方法。
 
- 
+# 相关接口说明
+## Scheduler  
+* Scheduler：调度容器，一个调度容器中可以注册多个JobDetail和Trigger。当Trigger与JobDetail组合，就可以被Scheduler容器调度了。the main API for interacting with the scheduler.  
+* Scheduler使用说明：在使用scheduler之前，得先实例化它，通常是用SchedulerFactory来获取一个scheduler实例。当一个scheduler实例化后，就可以进行“start”，“设置为备用模式”，“shutdown”等操作。也可以使用“add”、“remove”、“list Jobs and Triggers”及其他操作。一个scheduler被关闭以后，不能再重启，只能重新实例化。scheduler进行“start”操作以后，Triggers 才会触发。   
+
+## Job && JobDetail && JobBuilder 
+* Job表示一个工作，要执行的具体内容。此接口中只有一个方法：void execute(JobExecutionContext context)。an interface to be implemented by components that you wish to have executed by the scheduler.   
+* JobDetail表示一个具体的可执行的调度程序，Job是这个可执行程调度程序所要执行的内容，另外JobDetail还包含了这个任务调度的方案和策略。 used to define instances of Jobs.
+* JobBuilder：used to define/build JobDetail instances, which define instances of Jobs. 
 
 
 
-
-# Using Quartz
-## 注意以下几个核心接口： 
-+ Scheduler：调度程序，将JobDetail和trigger关联起来。 the main API for interacting with the scheduler.  
-+ Job：需要定时执行的任务。an interface to be implemented by components that you wish to have executed by the scheduler.  
-+ JobDetail： used to define instances of Jobs.  
-+ JobBuilder：used to define/build JobDetail instances, which define instances of Jobs.  
+  
++  
 + trigger：触发器，觉得任务以什么频率进行操作。a component that defines the schedule upon which a given Job will be executed. 
 + TriggerBuilder： used to define/build Trigger instances.  
 
 
-## scheduler使用说明：
-+ 在使用scheduler之前，得先实例化它，通常是用SchedulerFactory来获取一个scheduler实例。当一个scheduler实例化后，就可以进行“start”，“设置为备用模式”，“shutdown”等操作。也可以使用“add”、“remove”、“list Jobs and Triggers”及其他操作。  
-+ 一个scheduler被关闭以后，不能再重启，只能重新实例化。  
-+ scheduler进行“start”操作以后，Triggers 才会触发。  
+
 
 ## Job 的使用说明：  
 + job的定义是通过JobBuilder的build方法。  
@@ -74,3 +69,13 @@ Trigger objects are used to trigger the execution (or ‘firing’) of jobs. Whe
 + 为什么要把Jobs和Triggers对象分开设计？  
 Why Jobs AND Triggers? Many job schedulers do not have separate notions of jobs and triggers. Some define a ‘job’ as simply an execution time (or schedule) along with some small job identifier. Others are much like the union of Quartz’s job and trigger objects. While developing Quartz, we decided that it made sense to create a separation between the schedule and the work to be performed on that schedule. This has (in our opinion) many benefits.  For example, Jobs can be created and stored in the job scheduler independent of a trigger, and many triggers can be associated with the same job. Another benefit of this loose-coupling is the ability to configure jobs that remain in the scheduler after their associated triggers have expired, so that that it can be rescheduled later, without having to re-define it. It also allows you to modify or replace a trigger without having to re-define its associated job.
 
+
+
+
+[Quartz配置](http://www.quartz-scheduler.org/documentation/quartz-2.2.x/configuration/)。 比较常用的是以下两类：
+ - [Configure Main Scheduler Settings](http://www.quartz-scheduler.org/documentation/quartz-2.2.x/configuration/ConfigMain.html)  
+ - [Quartz Configuration Reference](http://www.quartz-scheduler.org/documentation/quartz-2.2.x/configuration/ConfigThreadPool.html)
+# Quartz Configuration Reference
+The best way to configure Quartz is to edit a quartz.properties file, and place it in your application’s classpath.  
+
+ 
