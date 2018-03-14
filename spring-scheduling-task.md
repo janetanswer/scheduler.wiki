@@ -114,29 +114,8 @@ Example:  the following example demonstrates how to customize the Executor used 
 
 
 
-# 3. 开发说明--不同的定时任务的并发执行  
-我们从EnableScheduling开始说起。
-[官方文档：EnableScheduling](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/annotation/EnableScheduling.html)  
-
-      @Configuration
-      @EnableScheduling
-      public class AppConfig {
-           @Scheduled(fixedRate=1000)
-           public void work() {
-               // task execution logic
-           }
-       }
 
 
-
-以下这个例子就是向ScheduledTaskRegistrar注入了一个线程池。达到的效果就是如果有两个任务（两个@Schedule标记的任务），则不用再共用一个线程，不同的任务可以分到不同的线程处理。
-For example, the following example demonstrates how to customize the Executor used to execute scheduled tasks:    
-
-******
-以上也是比较简单的。但是需要注意的是：即使配置了：@Scheduled(fixedRate = 1000)，
-我们需要的是Concurrent，请看下一章节。 
-
-*******
 
 # 4. 开发说明--同一个定时任务的并发执行
 我们从[TaskScheduler](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/scheduling/TaskScheduler.html)开始说起。  
