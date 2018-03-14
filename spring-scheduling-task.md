@@ -22,7 +22,7 @@ All Known Implementing Classes:
 
 
 ## SchedulingConfigurer  
-Optional interface to be implemented by @Configuration classes annotated with @EnableScheduling. Typically used for setting a specific TaskScheduler bean to be used when executing scheduled tasks or for registering scheduled tasks in a programmatic fashion as opposed to the declarative approach of using the @Scheduled annotation. For example, this may be necessary when implementing Trigger-based tasks, which are not supported by the @Scheduled annotation.
+[SchedulingConfigurer](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/scheduling/annotation/SchedulingConfigurer.html)：It is an Optional interface to be implemented by @Configuration classes annotated with @EnableScheduling. Typically used for setting a specific TaskScheduler bean to be used when executing scheduled tasks or for registering scheduled tasks in a programmatic fashion as opposed to the declarative approach of using the @Scheduled annotation. For example, this may be necessary when implementing Trigger-based tasks, which are not supported by the @Scheduled annotation.
 
 标记了@EnableScheduling注解后：默认情况下，会去在容器中找一个名字为taskScheduler的bean，或者是找一个ScheduledExecutorService 的bean。如果这两个都找不到，就会创建一个默认本地的单线程的scheduler，注册到ScheduledTaskRegistrar中。这个线程是用于执行定时任务的。  
 By default, will be searching for an associated scheduler definition: either a unique TaskScheduler bean in the context, or a TaskScheduler bean named "taskScheduler" otherwise; the same lookup will also be performed for a ScheduledExecutorService bean. If neither of the two is resolvable, a local single-threaded default scheduler will be created and used within the registrar.  
@@ -32,7 +32,7 @@ When more control is desired, a @Configuration class may implement `SchedulingCo
 
 
 
-# 3. 开发说明--单线程定时任务 
+# 3. 开发说明--基于SpringBoot+Spring注解(@Scheduled,@EnableScheduling)+SchedulingConfigurer
 SpringBoot提供了一个非常简单的配置定时任务的方法：[Scheduling Tasks](https://spring.io/guides/gs/scheduling-tasks/)  
 只需要引入spring-boot-starter-quartz依赖，再加两个注解[@Scheduled](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/annotation/Scheduled.html)、[@EnableScheduling](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/scheduling/annotation/EnableScheduling.html)即可。
 
@@ -58,10 +58,61 @@ The Scheduled annotation defines when a particular method runs.
  Ensures that a background task executor is created. Without it, nothing gets scheduled.  
  Processing of @Scheduled annotations is performed by registering a ScheduledAnnotationBeanPostProcessor. This can be done manually or, more conveniently, through the <task:annotation-driven/> element or @EnableScheduling annotation.
 
+Example：
+
+     @SpringBootApplication
+     @EnableScheduling
+     public class App {
+         private static final Logger logger = LoggerFactory.getLogger(App.class);
+         public static void main(String[] args) {
+             SpringApplication.run(App.class, args);    
+             logger.info("start");                       
+         }  
+     }
+
+     @Component
+     public class ScheduledTest {
+ 
+         private static final Logger logger = LoggerFactory.getLogger(ScheduledTasks.class);
+ 
+         @Scheduled(cron="0 0/2 * * * ?")
+         public void executeFileDownLoadTask() {
+ 
+             // 间隔2分钟,执行任务    
+             Thread current = Thread.currentThread(); 
+             System.out.println("定时任务1:"+current.getId());
+             logger.info("ScheduledTest.executeFileDownLoadTask 定时任务1:"+current.getId()+ ",name:"+current.getName());
+         }
+     }
+
+
 *******
 用上面的方式可以非常简单方式实现一个定时任务，满足一般的业务需求。但这样配置出来的任务是单线程执行的。不论有多少个定时任务(一个@Scheduled标记表示一个定时任务)，都是一个线程串行执行的，必须一个任务结束后才会启动下一个任务。  
-如果我们希望多个任务的执行互相不影响，请看下面的章节。
-*********
+*******
+
+## SchedulingConfigurer
+实现SchedulingConfigurer用于增加线程池支持。
+Example:  the following example demonstrates how to customize the Executor used to execute scheduled tasks
+     @Configuration
+     @EnableScheduling
+     public class ScheduleConfig implements SchedulingConfigurer {
+         @Override
+         public void configureTasks(ScheduledTaskRegistrar taskRegistrar) {
+             taskRegistrar.setScheduler(taskExecutor());
+         }
+ 
+         @Bean(destroyMethod="shutdown")
+         public Executor taskExecutor() {
+             return Executors.newScheduledThreadPool(100);
+         }
+     }
+*******
+实现了SchedulingConfigurer接口后可以实现定时任务的并行处理。但需要注意的，这只是多个任务之间的并行处理（一个@Schedule标记表示一个任务），但同一个任务还是得等上一次结束后才会启动下一次。
+*******
+
+# 4. 开发说明--基于Spring TaskScheduler的定时任务
+
+
 
 # 3. 开发说明--不同的定时任务的并发执行  
 我们从EnableScheduling开始说起。
@@ -81,23 +132,8 @@ The Scheduled annotation defines when a particular method runs.
 以下这个例子就是向ScheduledTaskRegistrar注入了一个线程池。达到的效果就是如果有两个任务（两个@Schedule标记的任务），则不用再共用一个线程，不同的任务可以分到不同的线程处理。
 For example, the following example demonstrates how to customize the Executor used to execute scheduled tasks:    
 
-
-     @Configuration
-     @EnableScheduling
-     public class AppConfig implements SchedulingConfigurer {
-         @Override
-         public void configureTasks(ScheduledTaskRegistrar taskRegistrar) {
-             taskRegistrar.setScheduler(taskExecutor());
-         }
-
-         @Bean(destroyMethod="shutdown")
-         public Executor taskExecutor() {
-             return Executors.newScheduledThreadPool(100);
-         }
-     }
-
 ******
-以上也是比较简单的。但是需要注意的是：即使配置了：@Scheduled(fixedRate = 1000)，但同一个任务还是得等上一次结束后才会启动下一次。
+以上也是比较简单的。但是需要注意的是：即使配置了：@Scheduled(fixedRate = 1000)，
 我们需要的是Concurrent，请看下一章节。 
 
 *******
