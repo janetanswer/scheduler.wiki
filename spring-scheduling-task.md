@@ -92,7 +92,8 @@ Example：
 
 ## SchedulingConfigurer
 实现SchedulingConfigurer用于增加线程池支持。
-Example:  the following example demonstrates how to customize the Executor used to execute scheduled tasks
+Example:  the following example demonstrates how to customize the Executor used to execute scheduled tasks  
+
      @Configuration
      @EnableScheduling
      public class ScheduleConfig implements SchedulingConfigurer {
