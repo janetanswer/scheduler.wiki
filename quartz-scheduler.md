@@ -8,16 +8,15 @@
 
 ## Job && JobDetail && JobBuilder && Job “Instances”
 * Job表示一个工作，要执行的具体内容。此接口中只有一个方法：void execute(JobExecutionContext context)。an interface to be implemented by components that you wish to have executed by the scheduler.   
-* JobDetail表示一个具体的可执行的调度程序，Job是这个可执行程调度程序所要执行的内容，另外JobDetail还包含了这个任务调度的方案和策略。 used to define instances of Jobs.
+* JobDetail表示一个具体的可执行的调度程序，Job是这个可执行程调度程序所要执行的内容，另外JobDetail还包含了这个任务调度的方案和策略。 used to define instances of Jobs.  
+该对象在Job被添加给scheduler的时候被Quartz client(your program)创建。  
+当实现Job接口的时候，只有一个execute(JobExecutionContext context)方法需要实现，这个方法里指定了具体的任务要做什么，同时Quartz还需要知道这个job的一些其他设置参数，这个时候，就需要JobDetailClass这个类了。
 * JobBuilder：used to define/build JobDetail instances, which define instances of Jobs. 
 * Job “Instances”：在该文档中，我们将JobDetail 称为“job definition” or “JobDetail instance”或者就是“job”，每个执行的job任务称为“job instance” or “instance of a job definition”。In “Quartz speak”, we refer to each stored JobDetail as a “job definition” or “JobDetail instance”, and we refer to a each executing job as a “job instance” or “instance of a job definition”. Usually if we just use the word “job” we are referring to a named definition, or JobDetail. When we are referring to the class implementing the job interface, we usually use the term “job class”.
 
-
-
-  
-+  
-+ trigger：触发器，觉得任务以什么频率进行操作。a component that defines the schedule upon which a given Job will be executed. 
-+ TriggerBuilder： used to define/build Trigger instances.  
+## Trigger && TriggerBuilder
+ Trigger：触发器，觉得任务以什么频率进行操作。a component that defines the schedule upon which a given Job will be executed. 
+ TriggerBuilder： used to define/build Trigger instances.  
 
 
 
