@@ -6,10 +6,11 @@
 * Scheduler：调度容器，一个调度容器中可以注册多个JobDetail和Trigger。当Trigger与JobDetail组合，就可以被Scheduler容器调度了。the main API for interacting with the scheduler.  
 * Scheduler使用说明：在使用scheduler之前，得先实例化它，通常是用SchedulerFactory来获取一个scheduler实例。当一个scheduler实例化后，就可以进行“start”，“设置为备用模式”，“shutdown”等操作。也可以使用“add”、“remove”、“list Jobs and Triggers”及其他操作。一个scheduler被关闭以后，不能再重启，只能重新实例化。scheduler进行“start”操作以后，Triggers 才会触发。   
 
-## Job && JobDetail && JobBuilder 
+## Job && JobDetail && JobBuilder && Job “Instances”
 * Job表示一个工作，要执行的具体内容。此接口中只有一个方法：void execute(JobExecutionContext context)。an interface to be implemented by components that you wish to have executed by the scheduler.   
 * JobDetail表示一个具体的可执行的调度程序，Job是这个可执行程调度程序所要执行的内容，另外JobDetail还包含了这个任务调度的方案和策略。 used to define instances of Jobs.
 * JobBuilder：used to define/build JobDetail instances, which define instances of Jobs. 
+* Job “Instances”：在该文档中，我们将JobDetail 称为“job definition” or “JobDetail instance”或者就是“job”，每个执行的job任务称为“job instance” or “instance of a job definition”。In “Quartz speak”, we refer to each stored JobDetail as a “job definition” or “JobDetail instance”, and we refer to a each executing job as a “job instance” or “instance of a job definition”. Usually if we just use the word “job” we are referring to a named definition, or JobDetail. When we are referring to the class implementing the job interface, we usually use the term “job class”.
 
 
 
@@ -17,6 +18,9 @@
 +  
 + trigger：触发器，觉得任务以什么频率进行操作。a component that defines the schedule upon which a given Job will be executed. 
 + TriggerBuilder： used to define/build Trigger instances.  
+
+
+
 
 
 
@@ -48,9 +52,7 @@ You may now be wanting to ask “how can I provide properties/configuration for 
       .usingJobData("myFloatValue", 3.141f)  
       .build();
 
-+ Job “Instances”  
-在该文档中，我们将JobDetail 称为“job definition” or “JobDetail instance”或者就是“job”，每个执行的job任务称为“job instance” or “instance of a job definition”。  
-In “Quartz speak”, we refer to each stored JobDetail as a “job definition” or “JobDetail instance”, and we refer to a each executing job as a “job instance” or “instance of a job definition”. Usually if we just use the word “job” we are referring to a named definition, or JobDetail. When we are referring to the class implementing the job interface, we usually use the term “job class”.
+
 
 
 + Job State and Concurrency  
