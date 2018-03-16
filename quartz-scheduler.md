@@ -21,6 +21,42 @@
 
 
 # 使用说明
+## Spring || Spring Boot集成
+* 定义任务类
+public class CustomerJob {  
+  
+    public void execute(){  
+          //这儿插入具体的调度任务  
+    }  
+}  
+
+* 定义JobDetail：org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean  
+
+Spring 配置：  
+
+      <bean id="quartzLine" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">  
+         <property name="targetObject" ref="CustomerJob " />  
+         <property name="targetMethod" value="execute" />  
+      </bean> 
+
+SpringBoot Bean定义：  
+
+      @Bean(name = "detailFactoryBean")  
+      public MethodInvokingJobDetailFactoryBean detailFactoryBean(CustomerJob job){  
+              MethodInvokingJobDetailFactoryBean bean = new MethodInvokingJobDetailFactoryBean ();  
+              bean.setTargetObject (job);  
+              bean.setTargetMethod ("execute");  
+              bean.setConcurrent (false);  
+              return bean;  
+      }  
+
+> bean.setConcurrent (false): 将并发执行关闭。如果不设置“concurrent”为false，很可能带来并发或者死锁的问题，而且几率较小，不容易复现，请大家使用的时候注意设置“concurrent”。
+
+
+
+
+
+
 
 
 
